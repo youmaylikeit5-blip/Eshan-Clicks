@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eshan Clicks — Photography Contest</title>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+:root{--bg:#0b0c0d;--panel:#141617;--line:#2b2e30;--muted:#a5a9aa;--white:#f4f4f1;--accent:#d9ff62}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 24px}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.13em;font-size:17px}.nav small{color:var(--muted);letter-spacing:.12em}.hero{padding:76px 0 55px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.055em;margin:18px 0}.hero p{color:#b9bdbd;line-height:1.7;max-width:500px}.heroimg{height:390px;border:1px solid var(--line);background:linear-gradient(0deg,#1118,#1111),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85') center/cover;border-radius:3px;position:relative}.heroimg:after{content:'YOUR FRAME. YOUR STORY.';position:absolute;bottom:18px;left:20px;font-size:10px;letter-spacing:.2em}.btn{background:var(--accent);color:#111;border:0;padding:15px 21px;font-weight:800;letter-spacing:.04em;cursor:pointer;text-decoration:none;display:inline-block}.section{padding:52px 0;border-top:1px solid var(--line)}.section h2{font-size:28px;letter-spacing:-.03em}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}.meta div{border:1px solid var(--line);padding:20px}.meta b{display:block;font-size:25px;margin-bottom:7px}.meta span{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{font-size:11px;color:#c2c5c5;letter-spacing:.1em;text-transform:uppercase}input,textarea{width:100%;background:#101213;border:1px solid #343839;color:white;padding:14px;font:inherit;border-radius:0}textarea{min-height:100px;resize:vertical}input[type=file]{padding:12px}.note{font-size:12px;color:var(--muted);line-height:1.6}.status{margin-top:16px;color:var(--accent);font-size:14px;line-height:1.6}.admin{margin-top:45px;padding:22px;border:1px solid var(--line)}.admin input{max-width:280px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;margin-top:18px}td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.thumb{width:54px;height:54px;object-fit:cover}.footer{padding:35px 0;color:var(--muted);font-size:11px;letter-spacing:.12em;border-top:1px solid var(--line)}@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:48px}.heroimg{height:260px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.meta{grid-template-columns:1fr 1fr}.wrap{padding:0 18px}}
+</style></head>
+<body><div class="wrap">
+<header class="nav"><div class="brand">ESHAN CLICKS<span style="color:var(--accent)">.</span></div><small>PHOTOGRAPHY COMMUNITY</small></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Open call · Photography contest</div><h1>Every frame<br>has a story.</h1><p>Show us the world through your lens. Submit your original photograph, share the story behind it, and become part of the Eshan Clicks photography community.</p><a class="btn" href="#submit">SUBMIT YOUR ENTRY — ₹5</a></div><div class="heroimg" role="img" aria-label="Landscape photography"></div></section>
+<section class="section"><div class="eyebrow">The essentials</div><h2>One frame. One opportunity.</h2><div class="meta"><div><b>₹5</b><span>Entry fee</span></div><div><b>01</b><span>Photo per entry</span></div><div><b>All levels</b><span>Open to creators</span></div></div><p class="note">Upload a JPG, PNG or WebP image up to 8 MB. Only submit photographs you own or have permission to use. Contest dates, judging criteria and prizes should be announced by the organiser before entries open.</p></section>
+<section class="section" id="submit"><div class="eyebrow">Official submission</div><h2>Submit your photograph</h2><p class="note">Fill in your details and continue to secure checkout. Your entry is confirmed only after the payment signature is verified.</p>
+<form id="entryForm" class="formgrid" enctype="multipart/form-data">
+<div class="field"><label>Full name *</label><input name="name" required maxlength="80" placeholder="Your name"></div>
+<div class="field"><label>Instagram username *</label><input name="instagram" required maxlength="50" placeholder="@yourusername"></div>
+<div class="field full"><label>Photo title *</label><input name="title" required maxlength="120" placeholder="Give your photograph a title"></div>
+<div class="field full"><label>Description</label><textarea name="description" maxlength="1000" placeholder="Tell us the story behind this frame..."></textarea></div>
+<div class="field full"><label>Upload photograph * (JPG, PNG, WebP · max 8 MB)</label><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></div>
+<div class="field full"><button class="btn" type="submit">CONTINUE TO PAYMENT · ₹5</button><div id="status" class="status" aria-live="polite"></div></div>
+</form></section>
+<section class="admin"><div class="eyebrow">Organiser access</div><h2>Admin dashboard</h2><p class="note">Private organiser area. Enter the admin password configured on the server.</p><input id="adminPass" type="password" placeholder="Admin password"><button class="btn" id="loadAdmin" type="button">VIEW ENTRIES</button><div id="adminResults" class="tablewrap"></div></section>
+</main><footer class="footer">ESHAN CLICKS · PHOTOGRAPHY CONTEST</footer></div>
+<script>
+const form=document.getElementById('entryForm'),statusEl=document.getElementById('status');
+form.addEventListener('submit',async e=>{
+ e.preventDefault();statusEl.textContent='Creating your secure payment order…';
+ try{
+  const r=await fetch('/api/entries',{method:'POST',body:new FormData(form)});const data=await r.json();
+  if(!r.ok)throw new Error(data.error||'Could not start submission.');
+  const options={key:data.keyId,amount:data.amount,currency:'INR',name:'Eshan Clicks',description:'Photography contest entry',order_id:data.orderId,
+   prefill:{name:form.elements.name.value},theme:{color:'#d9ff62'},
+   handler:async response=>{
+    const verify=await fetch('/api/payment/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...response,entryCode:data.entryCode})});
+    const result=await verify.json();if(!verify.ok)throw new Error(result.error||'Payment verification failed.');
+    statusEl.textContent='Payment verified. Your entry ID is '+data.entryCode+'. Keep it for reference.';form.reset();
+   },
+   modal:{ondismiss:()=>statusEl.textContent='Checkout closed. Your entry is not confirmed until payment succeeds.'}
+  };
+  new Razorpay(options).open();
+ }catch(err){statusEl.textContent=err.message;}
+});
+document.getElementById('loadAdmin').addEventListener('click',async()=>{
+ const target=document.getElementById('adminResults'),password=document.getElementById('adminPass').value;
+ target.textContent='Loading…';
+ try{
+  const r=await fetch('/api/admin/entries',{headers:{'x-admin-password':password}});const rows=await r.json();if(!r.ok)throw new Error(rows.error||'Access denied');
+  if(!rows.length){target.textContent='No entries yet.';return;}
+  target.innerHTML='<table><thead><tr><th>Photo</th><th>Entry</th><th>Participant</th><th>Title</th><th>Payment</th><th>Date</th></tr></thead><tbody>'+
+   rows.map(x=>`<tr><td><a href="${x.photoUrl}" target="_blank"><img class="thumb" src="${x.photoUrl}"></a></td><td>${x.entry_code}</td><td>${escapeHtml(x.name)}<br>@${escapeHtml(x.instagram)}</td><td>${escapeHtml(x.title)}</td><td>${x.payment_status}</td><td>${x.created_at}</td></tr>`).join('')+'</tbody></table>';
+ }catch(err){target.textContent=err.message;}
+});
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script></body></html>
